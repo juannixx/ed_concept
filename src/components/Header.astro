@@ -1,6 +1,7 @@
 ---
 import { SITE } from '../site.config';
 import { linkWhatsApp } from '../lib/whatsapp';
+import { rota } from '../lib/rota';
 const links = [
   { href: '/colecao', rotulo: 'Coleção' },
   { href: '/ambientes', rotulo: 'Ambientes' },
@@ -10,13 +11,13 @@ const atual = Astro.url.pathname;
 ---
 <header class="topo">
   <div class="container barra">
-    <a href="/" class="marca" aria-label={SITE.nome}>
+    <a href={rota('/')} class="marca" aria-label={SITE.nome}>
       <span class="marca-nome">EDLAINE</span>
       <span class="marca-sub">Concept Decor</span>
     </a>
     <nav aria-label="Navegação principal">
       {links.map((l) => (
-        <a href={l.href} aria-current={atual.startsWith(l.href) ? 'page' : undefined}>{l.rotulo}</a>
+        <a href={rota(l.href)} aria-current={atual.startsWith(rota(l.href)) ? 'page' : undefined}>{l.rotulo}</a>
       ))}
       <a class="btn btn-ouro btn-topo" href={linkWhatsApp('Olá! Vim pelo site da EDLAINE Concept Decor.')} target="_blank" rel="noopener">WhatsApp</a>
     </nav>

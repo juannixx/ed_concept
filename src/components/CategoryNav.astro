@@ -1,12 +1,13 @@
 ---
 import { CATEGORIAS } from '../lib/categorias';
+import { rota } from '../lib/rota';
 interface Props { ativa?: string }
 const { ativa } = Astro.props;
 ---
 <nav class="cats" aria-label="Categorias">
-  <a href="/colecao" aria-current={!ativa ? 'page' : undefined}>Tudo</a>
+  <a href={rota('/colecao')} aria-current={!ativa ? 'page' : undefined}>Tudo</a>
   {CATEGORIAS.map((c) => (
-    <a href={`/colecao/${c.slug}`} aria-current={ativa === c.slug ? 'page' : undefined}>{c.nome}</a>
+    <a href={rota(`/colecao/${c.slug}`)} aria-current={ativa === c.slug ? 'page' : undefined}>{c.nome}</a>
   ))}
 </nav>
 <style>

@@ -6,6 +6,7 @@ import VariantSelector from '../../components/VariantSelector.astro';
 import { CATEGORIAS } from '../../lib/categorias';
 import { menorPreco } from '../../lib/preco';
 import Base from '../../layouts/Base.astro';
+import { rota } from '../../lib/rota';
 import { SITE } from '../../site.config';
 
 export async function getStaticPaths() {
@@ -37,7 +38,7 @@ const jsonLd = {
 <Base titulo={d.title} descricao={d.description} jsonLd={jsonLd}>
   <article class="container produto">
     <nav class="migalhas" aria-label="Você está em">
-      <a href="/colecao">Coleção</a> / <a href={`/colecao/${categoria.slug}`}>{categoria.nome}</a> / <span>{d.title}</span>
+      <a href={rota('/colecao')}>Coleção</a> / <a href={rota(`/colecao/${categoria.slug}`)}>{categoria.nome}</a> / <span>{d.title}</span>
     </nav>
     <div class="colunas">
       <Lightbox imagens={d.images} />

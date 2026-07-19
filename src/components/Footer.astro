@@ -1,6 +1,7 @@
 ---
 import { SITE } from '../site.config';
 import { linkWhatsApp } from '../lib/whatsapp';
+import { rota } from '../lib/rota';
 const ano = new Date().getFullYear();
 ---
 <footer class="rodape">
@@ -11,9 +12,9 @@ const ano = new Date().getFullYear();
       <p class="frase script">Design que inspira. Ambientes que encantam.</p>
     </div>
     <nav aria-label="Rodapé">
-      <a href="/colecao">Coleção</a>
-      <a href="/ambientes">Ambientes</a>
-      <a href="/sobre">Sobre</a>
+      <a href={rota('/colecao')}>Coleção</a>
+      <a href={rota('/ambientes')}>Ambientes</a>
+      <a href={rota('/sobre')}>Sobre</a>
     </nav>
     <div>
       <p><a href={linkWhatsApp('Olá! Vim pelo site da EDLAINE Concept Decor.')} target="_blank" rel="noopener">WhatsApp</a></p>

@@ -5,6 +5,7 @@ import { getCollection } from 'astro:content';
 import ProductCard from '../components/ProductCard.astro';
 import { CATEGORIAS } from '../lib/categorias';
 import { linkWhatsApp } from '../lib/whatsapp';
+import { rota } from '../lib/rota';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site.config';
 
@@ -30,7 +31,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
       <p class="hero-chapeu">Detalhes que transformam</p>
       <h1 class="script hero-titulo">seu lar em inspiração.</h1>
       <p class="hero-texto">{SITE.descricao}</p>
-      <a class="btn btn-ouro" href="/colecao">Conhecer a coleção</a>
+      <a class="btn btn-ouro" href={rota('/colecao')}>Conhecer a coleção</a>
     </div>
   </section>
 
@@ -47,7 +48,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
       {CATEGORIAS.map((c) => {
         const capa = capaDaCategoria(c.slug);
         return (
-          <a class="cat" href={`/colecao/${c.slug}`}>
+          <a class="cat" href={rota(`/colecao/${c.slug}`)}>
             {capa && <Image src={capa.src} alt={capa.alt} width={480} />}
             <span>{c.nome}</span>
           </a>
@@ -66,7 +67,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
     <div class="container">
       <h2 class="titulo-secao">Design que inspira. Ambientes que encantam.</h2>
       <p>Cada peça foi escolhida para transformar sua casa em um espaço mais bonito, acolhedor e cheio de personalidade.</p>
-      <a class="btn" href="/sobre">Conheça a EDLAINE</a>
+      <a class="btn" href={rota('/sobre')}>Conheça a EDLAINE</a>
     </div>
   </section>
 
@@ -77,7 +78,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
       <div class="grade-amb">
         {ambientes.map((a) => <Image src={a.default} alt="Composição de ambiente com peças EDLAINE" width={640} />)}
       </div>
-      <p class="centro"><a class="btn" href="/ambientes">Ver galeria completa</a></p>
+      <p class="centro"><a class="btn" href={rota('/ambientes')}>Ver galeria completa</a></p>
     </section>
   )}
 

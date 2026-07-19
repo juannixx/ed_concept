@@ -2,13 +2,14 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { formatarPreco, menorPreco } from '../lib/preco';
+import { rota } from '../lib/rota';
 interface Props { produto: CollectionEntry<'products'> }
 const { produto } = Astro.props;
 const capa = produto.data.images[0];
 const preco = formatarPreco(menorPreco(produto.data.variants));
 const unico = produto.data.variants.length === 1;
 ---
-<a class="card" href={`/produto/${produto.id}`}>
+<a class="card" href={rota(`/produto/${produto.id}`)}>
   <div class="moldura"><Image src={capa.src} alt={capa.alt} width={640} widths={[320, 640]} sizes="(max-width: 640px) 50vw, 300px" /></div>
   <h3>{produto.data.title}</h3>
   <p class="preco">{unico ? preco : `a partir de ${preco}`}</p>
