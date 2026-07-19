@@ -5,7 +5,6 @@ import { SITE } from '../site.config';
 interface Variante { sku: string; size: string; color?: string; price: number }
 interface Props { titulo: string; variantes: Variante[] }
 const { titulo, variantes } = Astro.props;
-const inicial = variantes[0];
 const dados = variantes.map((va) => ({
   sku: va.sku,
   rotulo: [va.size, va.color].filter(Boolean).join(', '),
