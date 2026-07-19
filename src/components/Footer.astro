@@ -1,0 +1,36 @@
+---
+import { SITE } from '../site.config';
+import { linkWhatsApp } from '../lib/whatsapp';
+const ano = new Date().getFullYear();
+---
+<footer class="rodape">
+  <div class="container grade">
+    <div>
+      <p class="marca-nome">EDLAINE</p>
+      <p class="marca-sub">Concept Decor</p>
+      <p class="frase script">Design que inspira. Ambientes que encantam.</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <a href="/colecao">Coleção</a>
+      <a href="/ambientes">Ambientes</a>
+      <a href="/sobre">Sobre</a>
+    </nav>
+    <div>
+      <p><a href={linkWhatsApp('Olá! Vim pelo site da EDLAINE Concept Decor.')} target="_blank" rel="noopener">WhatsApp</a></p>
+      <p><a href={SITE.instagramUrl} target="_blank" rel="noopener">Instagram</a></p>
+      <p>{SITE.regiao}</p>
+    </div>
+  </div>
+  <p class="container credito">© {ano} {SITE.nome}. Todos os direitos reservados.</p>
+</footer>
+<style>
+  .rodape { background: var(--grafite); color: var(--creme); margin-top: 4rem; padding-block: 3rem 1.5rem; }
+  .grade { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .marca-nome { font-family: var(--fonte-titulo); font-size: 1.4rem; letter-spacing: 0.35em; }
+  .marca-sub { font-size: 0.6rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--dourado); }
+  .frase { font-size: 1.4rem; margin-top: 0.75rem; color: var(--dourado); }
+  nav { display: grid; gap: 0.5rem; align-content: start; }
+  a { color: var(--creme); text-decoration: none; }
+  a:hover { color: var(--dourado); }
+  .credito { margin-top: 2.5rem; font-size: 0.8rem; color: color-mix(in srgb, var(--creme) 60%, transparent); }
+</style>

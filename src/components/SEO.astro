@@ -1,0 +1,13 @@
+---
+import { SITE } from '../site.config';
+interface Props { titulo?: string; descricao?: string; jsonLd?: object }
+const { titulo, descricao = SITE.descricao, jsonLd } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${SITE.nome}` : `${SITE.nome} | ${SITE.tagline}`;
+---
+<title>{tituloCompleto}</title>
+<meta name="description" content={descricao} />
+<meta property="og:title" content={tituloCompleto} />
+<meta property="og:description" content={descricao} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
