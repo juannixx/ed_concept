@@ -9,7 +9,7 @@ const ano = new Date().getFullYear();
     <div>
       <p class="marca-nome">EDLAINE</p>
       <p class="marca-sub">Concept Decor</p>
-      <p class="frase script">Design que inspira. Ambientes que encantam.</p>
+      <p class="frase">Design que inspira. Ambientes que encantam.</p>
     </div>
     <nav aria-label="Rodapé">
       <a href={rota('/colecao')}>Coleção</a>
@@ -29,8 +29,9 @@ const ano = new Date().getFullYear();
   .grade { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
   .marca-nome { font-family: var(--fonte-titulo); font-size: 1.4rem; letter-spacing: 0.35em; }
   .marca-sub { font-size: 0.6rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--dourado); }
-  .frase { font-size: 1.4rem; margin-top: 0.75rem; color: var(--dourado); }
-  nav { display: grid; gap: 0.5rem; align-content: start; }
+  .frase { font-family: var(--fonte-titulo); font-style: italic; font-size: 1.35rem; margin-top: 0.75rem; color: var(--dourado); }
+  nav { display: grid; gap: 0.25rem; align-content: start; }
+  nav a { padding: 0.4rem 0; display: inline-flex; min-height: 40px; align-items: center; }
   a { color: var(--creme); text-decoration: none; }
   a:hover { color: var(--dourado); }
   .credito { margin-top: 2.5rem; font-size: 0.8rem; color: color-mix(in srgb, var(--creme) 60%, transparent); }

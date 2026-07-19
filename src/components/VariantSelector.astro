@@ -25,7 +25,15 @@ const dados = variantes.map((va) => ({
   )}
   {variantes.length === 1 && <p class="unica">{dados[0].rotulo}</p>}
   <a class="btn btn-ouro" id="btn-whatsapp" href={dados[0].link} target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
-  <p class="nota">Atendimento direto pelo WhatsApp. Entrega e retirada combinadas no {SITE.regiao}.</p>
+
+  <div class="confianca">
+    <p class="confianca-topo"><span class="ponto" aria-hidden="true"></span>{SITE.atendimento.responsavel} {SITE.atendimento.prazoResposta}</p>
+    <ul>
+      <li><strong>Pagamento</strong> {SITE.atendimento.pagamento}</li>
+      <li><strong>Entrega</strong> {SITE.atendimento.entrega}</li>
+      <li><strong>Cuidado</strong> {SITE.atendimento.garantia}</li>
+    </ul>
+  </div>
 </div>
 <script>
   const seletor = document.getElementById('seletor-variacao') as HTMLSelectElement | null;
@@ -44,5 +52,10 @@ const dados = variantes.map((va) => ({
   label { display: grid; gap: 0.35rem; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; }
   select { padding: 0.7rem; border: 1px solid var(--dourado); background: var(--marfim); font: inherit; color: var(--marrom); }
   .unica { color: var(--dourado-escuro); }
-  .nota { font-size: 0.85rem; color: color-mix(in srgb, var(--marrom) 75%, transparent); }
+  .confianca { margin-top: 0.5rem; padding: 1.1rem 1.2rem; background: var(--marfim); border: 1px solid color-mix(in srgb, var(--dourado) 22%, transparent); display: grid; gap: 0.7rem; }
+  .confianca-topo { display: flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; color: var(--marrom); }
+  .ponto { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #25d366; flex: none; box-shadow: 0 0 0 3px color-mix(in srgb, #25d366 25%, transparent); }
+  .confianca ul { list-style: none; display: grid; gap: 0.45rem; }
+  .confianca li { font-size: 0.85rem; color: color-mix(in srgb, var(--marrom) 82%, transparent); }
+  .confianca strong { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dourado-escuro); font-weight: 600; }
 </style>

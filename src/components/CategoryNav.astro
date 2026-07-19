@@ -11,7 +11,27 @@ const { ativa } = Astro.props;
   ))}
 </nav>
 <style>
-  .cats { display: flex; gap: 0.5rem 1.5rem; flex-wrap: wrap; justify-content: center; margin-block: 1.5rem 2.5rem; }
-  a { text-decoration: none; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; padding-bottom: 0.2rem; border-bottom: 1px solid transparent; }
+  .cats { display: flex; gap: 0.25rem 1.5rem; flex-wrap: wrap; justify-content: center; margin-block: 1.5rem 2.5rem; }
+  a {
+    text-decoration: none; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.5rem 0.2rem; border-bottom: 1px solid transparent; white-space: nowrap;
+    display: inline-flex; align-items: center; min-height: 40px;
+  }
   a[aria-current='page'] { color: var(--dourado-escuro); border-color: var(--dourado); }
+  /* No mobile vira uma faixa rolável de uma linha, em vez de quebrar em varias */
+  @media (max-width: 640px) {
+    .cats {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      gap: 1.25rem;
+      margin-inline: -1.25rem;
+      padding-inline: 1.25rem;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    a { scroll-snap-align: start; }
+  }
 </style>
