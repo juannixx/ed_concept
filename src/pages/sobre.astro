@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { linkWhatsApp } from '../lib/whatsapp';
+import { SITE } from '../site.config';
+---
+<Base titulo="Sobre" descricao={`Conheça a ${SITE.nome}: curadoria de peças decorativas com atendimento próximo no ${SITE.regiao}.`}>
+  <article class="container sobre">
+    <h1 class="titulo-secao">Sobre a EDLAINE</h1>
+    <p class="subtitulo-secao">Concept Decor</p>
+    <!-- RASCUNHO: validar este texto com o usuário antes do lançamento -->
+    <p>A EDLAINE Concept Decor nasceu da paixão por transformar casas em lares com personalidade. Acreditamos que são os detalhes que definem um ambiente: a bandeja que organiza o aparador, o espelho que amplia a luz, o objeto que conta uma história.</p>
+    <p>Cada peça do nosso catálogo passa por uma curadoria especial. Selecionamos produtos de materiais de alto padrão e acabamento impecável, que unem sofisticação, bom gosto e exclusividade.</p>
+    <p>Atendemos o {SITE.regiao} com proximidade e dedicação. O pedido acontece por WhatsApp, com atenção de verdade em cada conversa, da escolha da peça à entrega.</p>
+    <p class="script frase">Design que inspira. Ambientes que encantam.</p>
+    <p class="centro"><a class="btn btn-ouro" href={linkWhatsApp('Olá! Quero conhecer as peças da EDLAINE.')} target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+  </article>
+</Base>
+<style>
+  .sobre { max-width: 42rem; padding-block: 3rem; }
+  .sobre p { margin-bottom: 1.25rem; }
+  .frase { font-size: 2rem; text-align: center; margin-block: 2rem; }
+  .centro { text-align: center; }
+</style>

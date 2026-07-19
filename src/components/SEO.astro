@@ -1,0 +1,15 @@
+---
+import { SITE } from '../site.config';
+interface Props { titulo?: string; descricao?: string; jsonLd?: object }
+const { titulo, descricao = SITE.descricao, jsonLd } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${SITE.nome}` : `${SITE.nome} | ${SITE.tagline}`;
+// Escapa `<` para o JSON-LD nunca poder quebrar a tag <script>, mesmo que um texto contenha </script>.
+const jsonLdSeguro = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : null;
+---
+<title>{tituloCompleto}</title>
+<meta name="description" content={descricao} />
+<meta property="og:title" content={tituloCompleto} />
+<meta property="og:description" content={descricao} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+{jsonLdSeguro && <script type="application/ld+json" is:inline set:html={jsonLdSeguro} />}

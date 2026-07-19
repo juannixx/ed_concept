@@ -1,0 +1,56 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { imagens: { src: ImageMetadata; alt: string }[] }
+const { imagens } = Astro.props;
+const cheias = await Promise.all(imagens.map((img) => getImage({ src: img.src, width: 900 })));
+---
+<div class="galeria">
+  <button class="principal" data-abre-lightbox aria-label="Ampliar imagem">
+    <Image src={imagens[0].src} alt={imagens[0].alt} width={900} widths={[450, 900]} sizes="(max-width: 800px) 90vw, 600px" id="img-principal" />
+  </button>
+  {imagens.length > 1 && (
+    <div class="thumbs">
+      {imagens.map((img, i) => (
+        <button data-thumb={i} data-full={cheias[i].src} data-alt={img.alt} aria-label={`Ver imagem ${i + 1}`}>
+          <Image src={img.src} alt={img.alt} width={160} />
+        </button>
+      ))}
+    </div>
+  )}
+</div>
+<dialog id="lightbox">
+  <button id="fechar-lightbox" aria-label="Fechar">×</button>
+  <img id="lightbox-img" src="" alt="" />
+</dialog>
+<script>
+  const principal = document.getElementById('img-principal') as HTMLImageElement;
+  document.querySelectorAll<HTMLButtonElement>('[data-thumb]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const cheia = b.dataset.full;
+      if (!cheia) return;
+      principal.removeAttribute('srcset');
+      principal.src = cheia;
+      principal.alt = b.dataset.alt ?? '';
+    });
+  });
+  const caixa = document.getElementById('lightbox') as HTMLDialogElement;
+  document.querySelector('[data-abre-lightbox]')?.addEventListener('click', () => {
+    const ampliada = document.getElementById('lightbox-img') as HTMLImageElement;
+    ampliada.src = principal.src;
+    ampliada.alt = principal.alt;
+    caixa.showModal();
+  });
+  document.getElementById('fechar-lightbox')?.addEventListener('click', () => caixa.close());
+</script>
+<style>
+  .galeria { display: grid; gap: 0.75rem; }
+  .principal { border: 1px solid color-mix(in srgb, var(--dourado) 25%, transparent); background: var(--marfim); padding: 1.5rem; cursor: zoom-in; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; width: 100%; }
+  .principal :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .thumbs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .thumbs button { border: 1px solid color-mix(in srgb, var(--dourado) 25%, transparent); background: var(--marfim); padding: 0.4rem; cursor: pointer; width: 5rem; }
+  dialog { border: none; background: var(--grafite); padding: 1rem; max-width: min(92vw, 60rem); }
+  dialog::backdrop { background: rgb(0 0 0 / 0.7); }
+  #fechar-lightbox { position: absolute; top: 0.5rem; right: 0.75rem; background: none; border: none; color: var(--creme); font-size: 2rem; cursor: pointer; }
+  #lightbox-img { max-height: 80vh; margin-inline: auto; object-fit: contain; }
+</style>

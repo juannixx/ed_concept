@@ -3,3 +3,7 @@ node_modules/
 dist/
 .astro/
 inspiracoes/
+.venv/
+test-results/
+playwright-report/
+package-lock.json.bak

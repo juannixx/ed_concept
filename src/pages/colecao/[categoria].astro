@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import CategoryNav from '../../components/CategoryNav.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { CATEGORIAS } from '../../lib/categorias';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  return CATEGORIAS.map((c) => ({ params: { categoria: c.slug }, props: { info: c } }));
+}
+const { info } = Astro.props;
+const produtos = (await getCollection('products', (p) => p.data.category === info.slug))
+  .sort((a, b) => a.data.sortOrder - b.data.sortOrder);
+---
+<Base titulo={info.nome} descricao={info.descricao}>
+  <section class="container" style="padding-block: 3rem;">
+    <h1 class="titulo-secao">{info.nome}</h1>
+    <p class="subtitulo-secao">{info.descricao}</p>
+    <CategoryNav ativa={info.slug} />
+    <div class="grade">{produtos.map((p) => <ProductCard produto={p} />)}</div>
+  </section>
+</Base>
+<style>
+  .grade { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+</style>
