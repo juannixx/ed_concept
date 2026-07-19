@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+const fotos = Object.entries(
+  import.meta.glob<{ default: ImageMetadata }>('../assets/ambientes/*.{jpg,jpeg,png}', { eager: true }),
+);
+---
+<Base titulo="Ambientes" descricao="Composições reais com as peças da EDLAINE Concept Decor.">
+  <section class="container" style="padding-block: 3rem;">
+    <h1 class="titulo-secao">Ambientes</h1>
+    <p class="subtitulo-secao">Inspirações reais com as nossas peças</p>
+    <div class="mosaico">
+      {fotos.map(([caminho, m]) => (
+        <Image src={m.default} alt={`Ambiente decorado: ${caminho.split('/').pop()?.replace(/\.(jpg|jpeg|png)$/i, '').replaceAll('-', ' ')}`} width={800} widths={[400, 800]} sizes="(max-width: 640px) 100vw, 400px" />
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .mosaico { columns: 3 16rem; gap: 1rem; }
+  .mosaico :global(img) { margin-bottom: 1rem; width: 100%; }
+</style>
