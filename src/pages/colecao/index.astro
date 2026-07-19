@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import CategoryNav from '../../components/CategoryNav.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Base from '../../layouts/Base.astro';
+const produtos = (await getCollection('products')).sort((a, b) => a.data.sortOrder - b.data.sortOrder);
+---
+<Base titulo="Coleção" descricao="Todas as peças da EDLAINE Concept Decor: bandejas, espelhos e objetos decorativos.">
+  <section class="container" style="padding-block: 3rem;">
+    <h1 class="titulo-secao">Coleção</h1>
+    <p class="subtitulo-secao">Peças selecionadas com curadoria especial</p>
+    <CategoryNav />
+    <div class="grade">{produtos.map((p) => <ProductCard produto={p} />)}</div>
+  </section>
+</Base>
+<style>
+  .grade { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+</style>
