@@ -42,6 +42,10 @@ const cheias = await Promise.all(imagens.map((img) => getImage({ src: img.src, w
     caixa.showModal();
   });
   document.getElementById('fechar-lightbox')?.addEventListener('click', () => caixa.close());
+  // Fecha ao clicar fora da imagem (no backdrop do dialog).
+  caixa.addEventListener('click', (e) => {
+    if (e.target === caixa) caixa.close();
+  });
 </script>
 <style>
   .galeria { display: grid; gap: 0.75rem; }

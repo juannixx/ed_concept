@@ -2,22 +2,42 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
-const fotos = Object.entries(
+
+const todas = Object.entries(
   import.meta.glob<{ default: ImageMetadata }>('../assets/ambientes/*.{jpg,jpeg,png}', { eager: true }),
-);
+).map(([caminho, mod]) => ({ caminho, src: mod.default }));
+
+const ambientes = todas.filter((f) => /(ambiente-|lifestyle)/.test(f.caminho));
+const detalhes = todas.filter((f) => !/(ambiente-|lifestyle)/.test(f.caminho));
 ---
-<Base titulo="Ambientes" descricao="Composições reais com as peças da EDLAINE Concept Decor.">
+<Base titulo="Ambientes" descricao="Composições reais e peças em detalhe da EDLAINE Concept Decor.">
   <section class="container" style="padding-block: 3rem;">
     <h1 class="titulo-secao">Ambientes</h1>
-    <p class="subtitulo-secao">Inspirações reais com as nossas peças</p>
+    <p class="subtitulo-secao">Composições reais com as nossas peças</p>
     <div class="mosaico">
-      {fotos.map(([caminho, m]) => (
-        <Image src={m.default} alt={`Ambiente decorado: ${caminho.split('/').pop()?.replace(/\.(jpg|jpeg|png)$/i, '').replaceAll('-', ' ')}`} width={800} widths={[400, 800]} sizes="(max-width: 640px) 100vw, 400px" />
+      {ambientes.map((f) => (
+        <Image src={f.src} alt="Peças EDLAINE compondo um ambiente real" width={800} widths={[400, 800]} sizes="(max-width: 640px) 100vw, 400px" />
       ))}
     </div>
   </section>
+
+  {detalhes.length > 0 && (
+    <section class="container" style="padding-block: 1rem 4rem;">
+      <h2 class="titulo-secao">Peças em detalhe</h2>
+      <p class="subtitulo-secao">O acabamento de perto</p>
+      <div class="grade-detalhe">
+        {detalhes.map((f) => (
+          <div class="detalhe"><Image src={f.src} alt="Peça decorativa EDLAINE em detalhe" width={520} widths={[260, 520]} sizes="(max-width: 640px) 50vw, 260px" /></div>
+        ))}
+      </div>
+    </section>
+  )}
 </Base>
 <style>
-  .mosaico { columns: 3 16rem; gap: 1rem; }
-  .mosaico :global(img) { margin-bottom: 1rem; width: 100%; }
+  .mosaico { columns: 3 16rem; gap: 1rem; margin-bottom: 3.5rem; }
+  .mosaico :global(img) { margin-bottom: 1rem; width: 100%; border-radius: 2px; }
+  .grade-detalhe { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; }
+  .detalhe { background: var(--marfim); border: 1px solid color-mix(in srgb, var(--dourado) 20%, transparent); padding: 1rem; }
+  .detalhe :global(img) { aspect-ratio: 1; object-fit: contain; width: 100%; }
+  @media (max-width: 640px) { .mosaico { columns: 1; } }
 </style>

@@ -8,6 +8,7 @@ import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import SEO from '../components/SEO.astro';
+import WhatsAppFlutuante from '../components/WhatsAppFlutuante.astro';
 interface Props { titulo?: string; descricao?: string; jsonLd?: object }
 ---
 <!doctype html>
@@ -21,5 +22,6 @@ interface Props { titulo?: string; descricao?: string; jsonLd?: object }
     <Header />
     <main><slot /></main>
     <Footer />
+    <WhatsAppFlutuante />
   </body>
 </html>

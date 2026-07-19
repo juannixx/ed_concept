@@ -12,9 +12,20 @@ import { SITE } from '../site.config';
 const produtos = (await getCollection('products')).sort((a, b) => a.data.sortOrder - b.data.sortOrder);
 const destaques = produtos.filter((p) => p.data.featured).slice(0, 6);
 const capaDaCategoria = (slug: string) => produtos.find((p) => p.data.category === slug)?.data.images[0];
-const ambientes = Object.values(
+
+// Só as fotos reais de ambiente (não os recortes de produto) para o hero e a prévia.
+const ambientes = Object.entries(
   import.meta.glob<{ default: ImageMetadata }>('../assets/ambientes/*.{jpg,jpeg,png}', { eager: true }),
-).slice(0, 3);
+)
+  .filter(([caminho]) => /(ambiente-|lifestyle)/.test(caminho))
+  .map(([, mod]) => mod.default);
+const heroImg = ambientes[0];
+const previaAmbientes = ambientes.slice(0, 3);
+
+// Peça de assinatura: a marmorizada é feita à mão, cada uma única.
+const marmorizada = produtos.find((p) => p.id === 'bandeja-marmorizada');
+const marmoImg = marmorizada?.data.images[0];
+
 const pilares = [
   { titulo: 'Sofisticação', texto: 'Peças que elevam a beleza do seu ambiente.' },
   { titulo: 'Exclusividade', texto: 'Produtos selecionados com curadoria especial.' },
@@ -25,7 +36,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
 ---
 <Base jsonLd={jsonLd}>
   <section class="hero">
-    {ambientes[0] && <Image class="hero-foto" src={ambientes[0].default} alt="Ambiente decorado com peças EDLAINE" width={1600} widths={[800, 1600]} sizes="100vw" loading="eager" />}
+    {heroImg && <Image class="hero-foto" src={heroImg} alt="Ambiente decorado com peças EDLAINE" width={1600} widths={[800, 1600]} sizes="100vw" loading="eager" />}
     <div class="hero-veu"></div>
     <div class="hero-conteudo container">
       <p class="hero-chapeu">Detalhes que transformam</p>
@@ -40,6 +51,20 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
       <div class="pilar"><h2>{p.titulo}</h2><p>{p.texto}</p></div>
     ))}
   </section>
+
+  {marmoImg && (
+    <section class="assinatura">
+      <div class="container assinatura-grade">
+        <div class="assinatura-foto"><Image src={marmoImg.src} alt="Bandeja marmorizada feita à mão" width={720} widths={[360, 720]} sizes="(max-width: 800px) 90vw, 400px" /></div>
+        <div class="assinatura-texto">
+          <p class="assinatura-chapeu">Feito à mão</p>
+          <h2>Peça a peça, nenhuma igual à outra</h2>
+          <p>As nossas bandejas marmorizadas recebem o acabamento à mão, com veios metálicos aplicados um a um. É por isso que cada peça sai única, com o desenho que só ela tem.</p>
+          <a class="btn" href={rota('/colecao/bandejas-marmorizadas')}>Ver as marmorizadas</a>
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="container">
     <h2 class="titulo-secao">Navegue por categoria</h2>
@@ -71,12 +96,12 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
     </div>
   </section>
 
-  {ambientes.length > 1 && (
+  {previaAmbientes.length > 1 && (
     <section class="container">
       <h2 class="titulo-secao">Ambientes</h2>
       <p class="subtitulo-secao">Composições reais com as nossas peças</p>
       <div class="grade-amb">
-        {ambientes.map((a) => <Image src={a.default} alt="Composição de ambiente com peças EDLAINE" width={640} />)}
+        {previaAmbientes.map((a) => <Image src={a} alt="Composição de ambiente com peças EDLAINE" width={640} widths={[320, 640]} sizes="(max-width: 640px) 90vw, 340px" />)}
       </div>
       <p class="centro"><a class="btn" href={rota('/ambientes')}>Ver galeria completa</a></p>
     </section>
@@ -95,20 +120,47 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
   .hero-chapeu { font-family: var(--fonte-titulo); font-size: clamp(1.6rem, 4vw, 2.6rem); color: var(--creme); }
   .hero-titulo { font-size: clamp(2.4rem, 7vw, 4.5rem); color: var(--dourado); margin-bottom: 1rem; }
   .hero-texto { max-width: 34rem; margin-bottom: 2rem; }
-  .pilares { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); padding-block: 3.5rem; text-align: center; }
+
+  .pilares { display: grid; gap: 1.5rem; grid-template-columns: repeat(4, 1fr); padding-block: 3.5rem; text-align: center; }
+  .pilar { padding-inline: 0.5rem; }
+  .pilar + .pilar { border-left: 1px solid color-mix(in srgb, var(--dourado) 22%, transparent); }
   .pilar h2 { font-size: 1.2rem; color: var(--dourado-escuro); margin-bottom: 0.3rem; }
   .pilar p { font-size: 0.92rem; }
-  .grade-cats { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); margin-bottom: 3.5rem; }
-  .cat { display: grid; gap: 0.5rem; text-decoration: none; text-align: center; background: var(--marfim); padding: 1rem; border: 1px solid color-mix(in srgb, var(--dourado) 20%, transparent); }
+
+  .assinatura { background: var(--marfim); border-block: 1px solid color-mix(in srgb, var(--dourado) 30%, transparent); }
+  .assinatura-grade { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .assinatura-foto :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+  .assinatura-chapeu { font-family: var(--fonte-titulo); font-style: italic; font-size: 1.35rem; color: var(--dourado-escuro); letter-spacing: 0.01em; }
+  .assinatura-texto h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin: 0.3rem 0 1rem; }
+  .assinatura-texto p { max-width: 34rem; margin-bottom: 1.5rem; }
+
+  .grade-cats { display: grid; gap: 1rem; grid-template-columns: repeat(4, 1fr); margin-bottom: 3.5rem; }
+  .cat { display: grid; gap: 0.5rem; text-decoration: none; text-align: center; background: var(--marfim); padding: 1rem; border: 1px solid color-mix(in srgb, var(--dourado) 20%, transparent); transition: border-color 0.2s ease; }
   .cat:hover { border-color: var(--dourado); }
   .cat :global(img) { aspect-ratio: 1; object-fit: contain; }
   .cat span { font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; }
-  .grade { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); margin-bottom: 3.5rem; }
+
+  .grade { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(3, 1fr); margin-bottom: 3.5rem; }
+
   .faixa-sobre { background: var(--marfim); border-block: 1px solid color-mix(in srgb, var(--dourado) 30%, transparent); padding-block: 3.5rem; text-align: center; margin-bottom: 3.5rem; }
   .faixa-sobre p { max-width: 38rem; margin: 0 auto 1.5rem; }
-  .grade-amb { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-bottom: 1.5rem; }
+
+  .grade-amb { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); margin-bottom: 1.5rem; }
   .grade-amb :global(img) { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
   .centro { text-align: center; }
   .cta-final { text-align: center; padding-block: 4rem 1rem; }
   .frase-final { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.5rem; }
+
+  @media (max-width: 860px) {
+    .pilares { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.5rem; }
+    .pilar:nth-child(3) { border-left: none; }
+    .assinatura-grade { grid-template-columns: 1fr; }
+    .grade { grid-template-columns: repeat(2, 1fr); }
+    .grade-amb { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .grade-cats { grid-template-columns: repeat(2, 1fr); }
+    .grade { grid-template-columns: repeat(2, 1fr); }
+    .pilar + .pilar { border-left: none; }
+  }
 </style>
