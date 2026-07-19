@@ -8,6 +8,6 @@ export function formatarPreco(valor: number): string {
   return `R$ ${valor.toLocaleString('pt-BR')}`;
 }
 
-export function menorPreco(variantes: { preco: number }[]): number {
-  return Math.min(...variantes.map((v) => v.preco));
+export function menorPreco(variantes: { price: number }[]): number {
+  return Math.min(...variantes.map((v) => v.price));
 }

@@ -20,6 +20,6 @@ describe('formatarPreco', () => {
 
 describe('menorPreco', () => {
   it('retorna o menor preço entre as variantes', () => {
-    expect(menorPreco([{ preco: 369 }, { preco: 69 }, { preco: 159 }])).toBe(69);
+    expect(menorPreco([{ price: 369 }, { price: 69 }, { price: 159 }])).toBe(69);
   });
 });
