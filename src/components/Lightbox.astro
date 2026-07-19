@@ -36,7 +36,9 @@ const cheias = await Promise.all(imagens.map((img) => getImage({ src: img.src, w
   });
   const caixa = document.getElementById('lightbox') as HTMLDialogElement;
   document.querySelector('[data-abre-lightbox]')?.addEventListener('click', () => {
-    (document.getElementById('lightbox-img') as HTMLImageElement).src = principal.src;
+    const ampliada = document.getElementById('lightbox-img') as HTMLImageElement;
+    ampliada.src = principal.src;
+    ampliada.alt = principal.alt;
     caixa.showModal();
   });
   document.getElementById('fechar-lightbox')?.addEventListener('click', () => caixa.close());
