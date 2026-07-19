@@ -1,0 +1,49 @@
+---
+import { formatarPreco } from '../lib/preco';
+import { linkWhatsApp, mensagemPedido } from '../lib/whatsapp';
+import { SITE } from '../site.config';
+interface Variante { sku: string; size: string; color?: string; price: number }
+interface Props { titulo: string; variantes: Variante[] }
+const { titulo, variantes } = Astro.props;
+const inicial = variantes[0];
+const dados = variantes.map((va) => ({
+  sku: va.sku,
+  rotulo: [va.size, va.color].filter(Boolean).join(', '),
+  preco: va.price,
+  precoFmt: formatarPreco(va.price),
+  link: linkWhatsApp(mensagemPedido({ titulo, tamanho: va.size, cor: va.color, preco: formatarPreco(va.price) })),
+}));
+---
+<div class="compra">
+  <p class="preco" id="preco-atual">{dados[0].precoFmt}</p>
+  {variantes.length > 1 && (
+    <label>
+      Variação
+      <select id="seletor-variacao" data-variantes={JSON.stringify(dados)}>
+        {dados.map((d, i) => <option value={i}>{`${d.rotulo} (${d.precoFmt})`}</option>)}
+      </select>
+    </label>
+  )}
+  {variantes.length === 1 && <p class="unica">{dados[0].rotulo}</p>}
+  <a class="btn btn-ouro" id="btn-whatsapp" href={dados[0].link} target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+  <p class="nota">Atendimento direto pelo WhatsApp. Entrega e retirada combinadas no {SITE.regiao}.</p>
+</div>
+<script>
+  const seletor = document.getElementById('seletor-variacao') as HTMLSelectElement | null;
+  if (seletor) {
+    const dados = JSON.parse(seletor.dataset.variantes!) as { precoFmt: string; link: string }[];
+    seletor.addEventListener('change', () => {
+      const d = dados[Number(seletor.value)];
+      document.getElementById('preco-atual')!.textContent = d.precoFmt;
+      (document.getElementById('btn-whatsapp') as HTMLAnchorElement).href = d.link;
+    });
+  }
+</script>
+<style>
+  .compra { display: grid; gap: 1rem; align-content: start; }
+  .preco { font-family: var(--fonte-titulo); font-size: 2rem; color: var(--grafite); }
+  label { display: grid; gap: 0.35rem; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  select { padding: 0.7rem; border: 1px solid var(--dourado); background: var(--marfim); font: inherit; color: var(--marrom); }
+  .unica { color: var(--dourado-escuro); }
+  .nota { font-size: 0.85rem; color: color-mix(in srgb, var(--marrom) 75%, transparent); }
+</style>
