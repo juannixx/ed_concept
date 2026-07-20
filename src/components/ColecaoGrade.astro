@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProductCard from './ProductCard.astro';
+
+interface Props { produtos: CollectionEntry<'products'>[] }
+const { produtos } = Astro.props;
+const total = produtos.length;
+---
+<div class="barra">
+  <p class="contagem">{total} {total === 1 ? 'peça' : 'peças'}</p>
+  <label class="ordenar">
+    <span>Ordenar</span>
+    <select id="ordenar-colecao">
+      <option value="curadoria">Curadoria</option>
+      <option value="menor">Menor preço</option>
+      <option value="maior">Maior preço</option>
+    </select>
+  </label>
+</div>
+<div class="grade" id="grade-colecao">
+  {produtos.map((p) => <ProductCard produto={p} />)}
+</div>
+<script>
+  const sel = document.getElementById('ordenar-colecao') as HTMLSelectElement | null;
+  const grade = document.getElementById('grade-colecao');
+  if (sel && grade) {
+    const cards = [...grade.querySelectorAll<HTMLElement>('.card')];
+    const original = cards.slice();
+    const preco = (el: HTMLElement) => Number(el.dataset.preco ?? '0');
+    sel.addEventListener('change', () => {
+      let ordem = original;
+      if (sel.value === 'menor') ordem = [...cards].sort((a, b) => preco(a) - preco(b));
+      else if (sel.value === 'maior') ordem = [...cards].sort((a, b) => preco(b) - preco(a));
+      ordem.forEach((c) => grade.appendChild(c));
+    });
+  }
+</script>
+<style>
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .contagem { font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dourado-escuro); }
+  .ordenar { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dourado-escuro); }
+  .ordenar select { font: inherit; font-size: 0.85rem; padding: 0.5rem 0.6rem; min-height: 40px; border: 1px solid color-mix(in srgb, var(--dourado) 40%, transparent); background: var(--marfim); color: var(--marrom); text-transform: none; letter-spacing: 0; }
+  .grade { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); padding-bottom: 2rem; }
+  @media (max-width: 640px) {
+    .grade { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 1rem; }
+  }
+</style>
