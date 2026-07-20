@@ -2,47 +2,165 @@
 import { formatarPreco } from '../lib/preco';
 import { linkWhatsApp, mensagemPedido } from '../lib/whatsapp';
 import { SITE } from '../site.config';
+
 interface Variante { sku: string; size: string; color?: string; price: number }
 interface Props { titulo: string; variantes: Variante[] }
 const { titulo, variantes } = Astro.props;
-const dados = variantes.map((va) => ({
-  sku: va.sku,
-  rotulo: [va.size, va.color].filter(Boolean).join(', '),
-  preco: va.price,
-  precoFmt: formatarPreco(va.price),
-  link: linkWhatsApp(mensagemPedido({ titulo, tamanho: va.size, cor: va.color, preco: formatarPreco(va.price) })),
-}));
+
+const temCor = variantes.some((v) => v.color);
+const cores = [...new Set(variantes.filter((v) => v.color).map((v) => v.color as string))];
+const tamanhos = [...new Set(variantes.map((v) => v.size))];
+const multiplo = variantes.length > 1;
+
+const chave = (cor: string | undefined, size: string) => `${cor ?? ''}||${size}`;
+const mapa: Record<string, { precoFmt: string; link: string }> = {};
+for (const v of variantes) {
+  mapa[chave(v.color, v.size)] = {
+    precoFmt: formatarPreco(v.price),
+    link: linkWhatsApp(mensagemPedido({ titulo, tamanho: v.size, cor: v.color, preco: formatarPreco(v.price) })),
+  };
+}
+const inicial = variantes[0];
+const alvoInicial = mapa[chave(inicial.color, inicial.size)];
+const rotuloUnico = [inicial.size, inicial.color].filter(Boolean).join(', ');
+
+// Amostra de cor por palavra-chave (aproximada). Sem correspondência, a pílula fica só com texto.
+function corDaAmostra(nome: string): string | null {
+  const n = nome.toLowerCase();
+  const tabela: [string, string][] = [
+    ['off-white', '#ece7db'], ['branco pérola', '#f0ece2'], ['preto', '#211c17'], ['preta', '#211c17'],
+    ['branca', '#f1efe9'], ['branco', '#f1efe9'], ['vanilla', '#efe6d0'], ['cinza', '#8d8a86'],
+    ['champanhe', '#e3d3a9'], ['fumê', '#6f6b66'], ['capuccino', '#c9ad8d'], ['rosê', '#d7a59d'],
+    ['dourado', '#c7a34c'], ['ouro', '#c7a34c'], ['prata', '#c2c6ca'], ['cobre', '#b06a3b'],
+    ['bege', '#d9c5a4'], ['rattan', '#b98a52'], ['palha', '#d6c199'], ['croco', '#3a2a20'],
+    ['natural', '#b98a52'], ['marrom', '#5b4436'], ['caramelo', '#a86b3c'],
+    ['espelhad', '#cdd2d4'], ['espelho', '#cdd2d4'], ['marfim', '#efe7d5'], ['tabaco', '#6b4a34'],
+  ];
+  for (const [k, hex] of tabela) if (n.includes(k)) return hex;
+  return null;
+}
 ---
-<div class="compra">
-  <p class="preco" id="preco-atual">{dados[0].precoFmt}</p>
-  {variantes.length > 1 && (
-    <label>
-      Variação
-      <select id="seletor-variacao" data-variantes={JSON.stringify(dados)}>
-        {dados.map((d, i) => <option value={i}>{`${d.rotulo} (${d.precoFmt})`}</option>)}
-      </select>
-    </label>
+<div class="compra" data-selector data-mapa={JSON.stringify(mapa)} data-cor-inicial={inicial.color ?? ''} data-tam-inicial={inicial.size}>
+  <p class="preco" id="preco-atual">{alvoInicial.precoFmt}</p>
+
+  {temCor && cores.length > 1 && (
+    <div class="grupo">
+      <p class="grupo-rotulo">Cor: <span class="grupo-valor" id="cor-atual">{inicial.color}</span></p>
+      <div class="pills">
+        {cores.map((c, i) => {
+          const hex = corDaAmostra(c);
+          return (
+            <button type="button" class="pill pill-cor" data-cor={c} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {hex && <span class="amostra" style={`background:${hex}`} aria-hidden="true"></span>}
+              <span>{c}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
   )}
-  {variantes.length === 1 && <p class="unica">{dados[0].rotulo}</p>}
-  <a class="btn btn-ouro" id="btn-whatsapp" href={dados[0].link} target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
-  <p class="nota">Atendimento direto pelo WhatsApp. Entrega e retirada combinadas no {SITE.regiao}.</p>
+
+  {tamanhos.length > 1 && (
+    <div class="grupo">
+      <p class="grupo-rotulo">Tamanho</p>
+      <div class="pills">
+        {tamanhos.map((t, i) => (
+          <button type="button" class="pill pill-tam" data-tam={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {!multiplo && <p class="unica">{rotuloUnico}</p>}
+
+  <a class="btn btn-ouro" id="btn-whatsapp" href={alvoInicial.link} target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+
+  {temCor && cores.length > 1 && (
+    <p class="ilustrativa">A foto ilustra o modelo. Enviamos a foto real da cor escolhida pelo WhatsApp antes de fechar.</p>
+  )}
+
+  <div class="confianca">
+    <p class="confianca-topo"><span class="ponto" aria-hidden="true"></span>{SITE.atendimento.responsavel} {SITE.atendimento.prazoResposta}</p>
+    <ul>
+      <li><strong>Pagamento</strong> {SITE.atendimento.pagamento}</li>
+      <li><strong>Entrega</strong> {SITE.atendimento.entrega}</li>
+      <li><strong>Cuidado</strong> {SITE.atendimento.garantia}</li>
+    </ul>
+    <p class="confianca-email">Prefere e-mail? <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+  </div>
 </div>
 <script>
-  const seletor = document.getElementById('seletor-variacao') as HTMLSelectElement | null;
-  if (seletor) {
-    const dados = JSON.parse(seletor.dataset.variantes!) as { precoFmt: string; link: string }[];
-    seletor.addEventListener('change', () => {
-      const d = dados[Number(seletor.value)];
-      document.getElementById('preco-atual')!.textContent = d.precoFmt;
-      (document.getElementById('btn-whatsapp') as HTMLAnchorElement).href = d.link;
-    });
+  const root = document.querySelector<HTMLElement>('[data-selector]');
+  if (root) {
+    const mapa = JSON.parse(root.dataset.mapa ?? '{}') as Record<string, { precoFmt: string; link: string }>;
+    let cor = root.dataset.corInicial ?? '';
+    let tam = root.dataset.tamInicial ?? '';
+    const precoEl = document.getElementById('preco-atual');
+    const btn = document.getElementById('btn-whatsapp') as HTMLAnchorElement | null;
+    const corAtualEl = document.getElementById('cor-atual');
+    const pillsCor = [...root.querySelectorAll<HTMLButtonElement>('.pill-cor')];
+    const pillsTam = [...root.querySelectorAll<HTMLButtonElement>('.pill-tam')];
+
+    const atualizar = () => {
+      const v = mapa[`${cor}||${tam}`];
+      if (!v) return;
+      if (precoEl) precoEl.textContent = v.precoFmt;
+      if (btn) btn.href = v.link;
+      if (corAtualEl) corAtualEl.textContent = cor;
+      pillsCor.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.cor === cor)));
+      pillsTam.forEach((p) => {
+        const disp = Boolean(mapa[`${cor}||${p.dataset.tam}`]);
+        p.disabled = !disp;
+        p.setAttribute('aria-pressed', String(p.dataset.tam === tam));
+      });
+    };
+
+    pillsCor.forEach((p) =>
+      p.addEventListener('click', () => {
+        cor = p.dataset.cor ?? '';
+        if (!mapa[`${cor}||${tam}`]) {
+          const primeiro = pillsTam.find((t) => mapa[`${cor}||${t.dataset.tam}`]);
+          if (primeiro) tam = primeiro.dataset.tam ?? tam;
+        }
+        atualizar();
+      }),
+    );
+    pillsTam.forEach((p) =>
+      p.addEventListener('click', () => {
+        if (p.disabled) return;
+        tam = p.dataset.tam ?? '';
+        atualizar();
+      }),
+    );
+    atualizar();
   }
 </script>
 <style>
-  .compra { display: grid; gap: 1rem; align-content: start; }
+  .compra { display: grid; gap: 1.15rem; align-content: start; }
   .preco { font-family: var(--fonte-titulo); font-size: 2rem; color: var(--grafite); }
-  label { display: grid; gap: 0.35rem; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; }
-  select { padding: 0.7rem; border: 1px solid var(--dourado); background: var(--marfim); font: inherit; color: var(--marrom); }
+  .grupo { display: grid; gap: 0.55rem; }
+  .grupo-rotulo { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dourado-escuro); font-weight: 600; }
+  .grupo-valor { color: var(--marrom); text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px;
+    padding: 0.55rem 0.9rem; background: var(--marfim); color: var(--marrom);
+    border: 1px solid color-mix(in srgb, var(--dourado) 35%, transparent);
+    font: inherit; font-size: 0.85rem; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .pill:hover { border-color: var(--dourado); }
+  .pill:active { transform: translateY(1px); }
+  .pill[aria-pressed='true'] { background: var(--grafite); color: var(--marfim); border-color: var(--grafite); }
+  .pill:disabled { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+  .amostra { width: 0.95rem; height: 0.95rem; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.15); flex: none; }
   .unica { color: var(--dourado-escuro); }
-  .nota { font-size: 0.85rem; color: color-mix(in srgb, var(--marrom) 75%, transparent); }
+  .ilustrativa { font-size: 0.8rem; color: color-mix(in srgb, var(--marrom) 70%, transparent); font-style: italic; }
+  .confianca { margin-top: 0.3rem; padding: 1.1rem 1.2rem; background: var(--marfim); border: 1px solid color-mix(in srgb, var(--dourado) 22%, transparent); display: grid; gap: 0.7rem; }
+  .confianca-topo { display: flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; color: var(--marrom); }
+  .ponto { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #25d366; flex: none; box-shadow: 0 0 0 3px color-mix(in srgb, #25d366 25%, transparent); }
+  .confianca ul { list-style: none; display: grid; gap: 0.45rem; }
+  .confianca li { font-size: 0.85rem; color: color-mix(in srgb, var(--marrom) 82%, transparent); }
+  .confianca strong { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dourado-escuro); font-weight: 600; }
+  .confianca-email { font-size: 0.85rem; color: color-mix(in srgb, var(--marrom) 82%, transparent); }
+  .confianca-email a { color: var(--dourado-escuro); }
 </style>

@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import CategoryNav from '../../components/CategoryNav.astro';
-import ProductCard from '../../components/ProductCard.astro';
+import ColecaoGrade from '../../components/ColecaoGrade.astro';
 import { CATEGORIAS } from '../../lib/categorias';
 import Base from '../../layouts/Base.astro';
 
@@ -17,9 +17,6 @@ const produtos = (await getCollection('products', (p) => p.data.category === inf
     <h1 class="titulo-secao">{info.nome}</h1>
     <p class="subtitulo-secao">{info.descricao}</p>
     <CategoryNav ativa={info.slug} />
-    <div class="grade">{produtos.map((p) => <ProductCard produto={p} />)}</div>
+    <ColecaoGrade produtos={produtos} />
   </section>
 </Base>
-<style>
-  .grade { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
-</style>

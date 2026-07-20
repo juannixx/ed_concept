@@ -1,0 +1,97 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProductCard from './ProductCard.astro';
+
+interface Props { produtos: CollectionEntry<'products'>[] }
+const { produtos } = Astro.props;
+const total = produtos.length;
+---
+<div class="ferramentas">
+  <label class="busca">
+    <span class="sr">Buscar</span>
+    <input type="search" id="busca-colecao" placeholder="Buscar peça..." autocomplete="off" />
+  </label>
+  <div class="controles">
+    <label>
+      <span>Preço</span>
+      <select id="faixa-colecao">
+        <option value="">Todos</option>
+        <option value="0-99">Até R$ 99</option>
+        <option value="100-199">R$ 100 a R$ 199</option>
+        <option value="200-99999">R$ 200 ou mais</option>
+      </select>
+    </label>
+    <label>
+      <span>Ordenar</span>
+      <select id="ordenar-colecao">
+        <option value="curadoria">Curadoria</option>
+        <option value="menor">Menor preço</option>
+        <option value="maior">Maior preço</option>
+      </select>
+    </label>
+  </div>
+</div>
+<p class="contagem" id="contagem-colecao">{total} {total === 1 ? 'peça' : 'peças'}</p>
+<div class="grade" id="grade-colecao">
+  {produtos.map((p) => <ProductCard produto={p} />)}
+</div>
+<p class="vazio" id="vazio-colecao" hidden>Nenhuma peça encontrada com esses filtros.</p>
+<script>
+  const grade = document.getElementById('grade-colecao');
+  const busca = document.getElementById('busca-colecao') as HTMLInputElement | null;
+  const faixa = document.getElementById('faixa-colecao') as HTMLSelectElement | null;
+  const ordenar = document.getElementById('ordenar-colecao') as HTMLSelectElement | null;
+  const contagem = document.getElementById('contagem-colecao');
+  const vazio = document.getElementById('vazio-colecao');
+
+  if (grade && busca && faixa && ordenar) {
+    const cards = [...grade.querySelectorAll<HTMLElement>('.card')];
+    const original = cards.slice();
+    const preco = (el: HTMLElement) => Number(el.dataset.preco ?? '0');
+    const normal = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const titulo = (el: HTMLElement) => normal(el.querySelector('h3')?.textContent ?? '');
+
+    const aplicar = () => {
+      const termo = normal(busca.value.trim());
+      const [min, max] = faixa.value ? faixa.value.split('-').map(Number) : [0, Infinity];
+      let visiveis = original.filter((c) => {
+        const okBusca = !termo || titulo(c).includes(termo);
+        const okPreco = preco(c) >= min && preco(c) <= max;
+        return okBusca && okPreco;
+      });
+      if (ordenar.value === 'menor') visiveis = [...visiveis].sort((a, b) => preco(a) - preco(b));
+      else if (ordenar.value === 'maior') visiveis = [...visiveis].sort((a, b) => preco(b) - preco(a));
+
+      cards.forEach((c) => (c.style.display = 'none'));
+      visiveis.forEach((c) => {
+        c.style.display = '';
+        grade.appendChild(c);
+      });
+      if (contagem) contagem.textContent = `${visiveis.length} ${visiveis.length === 1 ? 'peça' : 'peças'}`;
+      if (vazio) vazio.hidden = visiveis.length > 0;
+    };
+
+    busca.addEventListener('input', aplicar);
+    faixa.addEventListener('change', aplicar);
+    ordenar.addEventListener('change', aplicar);
+  }
+</script>
+<style>
+  .ferramentas { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .busca { flex: 1 1 16rem; display: grid; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #busca-colecao { font: inherit; padding: 0.6rem 0.8rem; min-height: 44px; border: 1px solid color-mix(in srgb, var(--dourado) 40%, transparent); background: var(--marfim); color: var(--marrom); }
+  .controles { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .controles label { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dourado-escuro); }
+  .controles select { font: inherit; font-size: 0.85rem; padding: 0.5rem 0.6rem; min-height: 44px; border: 1px solid color-mix(in srgb, var(--dourado) 40%, transparent); background: var(--marfim); color: var(--marrom); text-transform: none; letter-spacing: 0; }
+  .contagem { font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dourado-escuro); margin-bottom: 1.5rem; }
+  .grade { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); padding-bottom: 2rem; }
+  .vazio { text-align: center; color: color-mix(in srgb, var(--marrom) 75%, transparent); padding: 2rem 0 4rem; }
+  @media (max-width: 640px) {
+    .grade { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 1rem; }
+    .ferramentas { gap: 0.75rem; }
+    .controles { width: 100%; }
+    .controles label { flex: 1; }
+    .controles select { width: 100%; }
+  }
+</style>
