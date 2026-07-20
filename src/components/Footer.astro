@@ -15,10 +15,12 @@ const ano = new Date().getFullYear();
       <a href={rota('/colecao')}>Coleção</a>
       <a href={rota('/ambientes')}>Ambientes</a>
       <a href={rota('/sobre')}>Sobre</a>
+      <a href={rota('/como-comprar')}>Como comprar</a>
     </nav>
     <div>
       <p><a href={linkWhatsApp('Olá! Vim pelo site da EDLAINE Concept Decor.')} target="_blank" rel="noopener">WhatsApp</a></p>
       <p><a href={SITE.instagramUrl} target="_blank" rel="noopener">Instagram</a></p>
+      <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       <p>{SITE.regiao}</p>
     </div>
   </div>

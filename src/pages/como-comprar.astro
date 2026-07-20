@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import { rota } from '../lib/rota';
+import { linkWhatsApp } from '../lib/whatsapp';
+import { SITE } from '../site.config';
+
+const passos = [
+  { n: '1', t: 'Escolha a peça', d: 'Navegue pela coleção e abra a peça que gostou. Selecione a cor e o tamanho.' },
+  { n: '2', t: 'Chame no WhatsApp', d: 'Toque em "Pedir pelo WhatsApp". A mensagem já vai preenchida com a peça, a cor, o tamanho e o preço.' },
+  { n: '3', t: 'Combine tudo na conversa', d: 'A gente confirma a disponibilidade, envia a foto real da peça, calcula o frete pelo seu CEP e combina o pagamento.' },
+];
+
+const faq = [
+  { p: 'Quais são as formas de pagamento?', r: `${SITE.atendimento.pagamento} As condições do parcelamento são combinadas na conversa.` },
+  { p: 'Como funciona o frete?', r: 'Enviamos para todo o Brasil. O valor do frete depende do seu CEP e do tamanho da peça, então ele é calculado e informado na conversa do WhatsApp antes de você fechar o pedido. No Vale do Itajaí também há retirada e entrega combinadas.' },
+  { p: 'Posso trocar ou devolver?', r: 'As peças não têm troca. Justamente por isso, tiramos todas as suas dúvidas e enviamos a foto real da peça e da cor escolhida antes de fechar, para você ter certeza da escolha.' },
+  { p: 'Como cuido das peças?', r: 'Limpe com um pano macio levemente úmido e seque em seguida. Evite produtos abrasivos, esponjas duras e deixar a peça de molho. Nas peças espelhadas e laqueadas, não use álcool puro nem multiuso direto no acabamento.' },
+  { p: 'As peças são todas iguais?', r: 'Não. Vários acabamentos, como as bandejas marmorizadas, são feitos à mão, então cada peça tem um desenho único. Por isso a foto do site ilustra o modelo e a foto real é enviada na conversa.' },
+];
+---
+<Base titulo="Como comprar" descricao="Como comprar na EDLAINE Concept Decor: pedido pelo WhatsApp, pagamento, frete e cuidados com as peças.">
+  <article class="container ajuda">
+    <h1 class="titulo-secao">Como comprar</h1>
+    <p class="subtitulo-secao">Simples, pelo WhatsApp, com atenção de verdade</p>
+
+    <ol class="passos">
+      {passos.map((p) => (
+        <li>
+          <span class="passo-n">{p.n}</span>
+          <div><h2>{p.t}</h2><p>{p.d}</p></div>
+        </li>
+      ))}
+    </ol>
+
+    <h2 class="titulo-secao secao">Perguntas frequentes</h2>
+    <div class="faq">
+      {faq.map((item) => (
+        <details>
+          <summary>{item.p}</summary>
+          <p>{item.r}</p>
+        </details>
+      ))}
+    </div>
+
+    <div class="ajuda-cta">
+      <p class="script frase">Ficou com dúvida?</p>
+      <p>Fale com a gente pelo WhatsApp ou por e-mail. Você fala com uma pessoa de verdade.</p>
+      <div class="ajuda-botoes">
+        <a class="btn btn-ouro" href={linkWhatsApp('Olá! Tenho uma dúvida sobre as peças da EDLAINE.')} target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn" href={`mailto:${SITE.email}`}>Enviar e-mail</a>
+      </div>
+    </div>
+
+    <p class="voltar"><a href={rota('/colecao')}>Ver a coleção</a></p>
+  </article>
+</Base>
+<style>
+  .ajuda { max-width: 46rem; padding-block: 3rem 4rem; }
+  .passos { list-style: none; display: grid; gap: 1.5rem; margin-bottom: 3.5rem; }
+  .passos li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
+  .passo-n { font-family: var(--fonte-titulo); font-size: 1.6rem; color: var(--dourado-escuro); width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--dourado) 40%, transparent); border-radius: 50%; }
+  .passos h2 { font-size: 1.2rem; margin-bottom: 0.2rem; }
+  .passos p { color: color-mix(in srgb, var(--marrom) 85%, transparent); }
+  .secao { margin-top: 1rem; }
+  .faq { display: grid; gap: 0.75rem; margin-bottom: 3.5rem; }
+  details { border: 1px solid color-mix(in srgb, var(--dourado) 25%, transparent); background: var(--marfim); }
+  summary { cursor: pointer; padding: 1rem 1.2rem; font-family: var(--fonte-titulo); font-size: 1.15rem; color: var(--grafite); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--dourado-escuro); font-size: 1.4rem; line-height: 1; }
+  details[open] summary::after { content: '–'; }
+  details p { padding: 0 1.2rem 1.1rem; color: color-mix(in srgb, var(--marrom) 88%, transparent); }
+  .ajuda-cta { text-align: center; padding: 2.5rem 1rem; border-top: 1px solid color-mix(in srgb, var(--dourado) 25%, transparent); }
+  .frase { font-size: 2rem; margin-bottom: 0.5rem; }
+  .ajuda-botoes { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+  .voltar { text-align: center; margin-top: 2rem; }
+  .voltar a { color: var(--dourado-escuro); }
+</style>

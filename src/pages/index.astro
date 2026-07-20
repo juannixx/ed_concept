@@ -27,10 +27,10 @@ const marmorizada = produtos.find((p) => p.id === 'bandeja-marmorizada');
 const marmoImg = marmorizada?.data.images[0];
 
 const pilares = [
-  { titulo: 'Sofisticação', texto: 'Peças que elevam a beleza do seu ambiente.' },
-  { titulo: 'Exclusividade', texto: 'Produtos selecionados com curadoria especial.' },
-  { titulo: 'Qualidade', texto: 'Materiais de alto padrão e acabamento impecável.' },
-  { titulo: 'Vale do Itajaí', texto: 'Atendimento próximo e dedicado à nossa região.' },
+  { titulo: 'Curadoria', texto: 'Bandejas, espelhos e vasos escolhidos a dedo para mesas, lavabos e aparadores.' },
+  { titulo: 'Feito à mão', texto: 'Acabamentos aplicados à mão, como as marmorizadas, cada peça única.' },
+  { titulo: 'Materiais', texto: 'Vidro, espelho, metais e madeira com acabamento cuidado.' },
+  { titulo: 'Todo o Brasil', texto: 'Atendimento pessoal por WhatsApp e envio para todo o país.' },
 ];
 const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.nome, description: SITE.descricao };
 ---
@@ -93,7 +93,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
 
   <section class="faixa-sobre">
     <div class="container">
-      <h2 class="titulo-secao">Design que inspira. Ambientes que encantam.</h2>
+      <h2 class="titulo-secao">Peças com história para a sua casa</h2>
       <p>Cada peça foi escolhida para transformar sua casa em um espaço mais bonito, acolhedor e cheio de personalidade.</p>
       <a class="btn" href={rota('/sobre')}>Conheça a EDLAINE</a>
     </div>
