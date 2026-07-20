@@ -15,12 +15,12 @@ test('coleção lista produtos e navega por categoria', async ({ page }) => {
   await expect(page.locator('a[href^="/produto/"]').first()).toBeVisible();
 });
 
-test('variação atualiza preço e link do WhatsApp', async ({ page }) => {
+test('variação (cor + tamanho em pílulas) atualiza preço e link do WhatsApp', async ({ page }) => {
   await page.goto('/produto/bandeja-laqueada');
   await expect(page.locator('#preco-atual')).toHaveText('R$ 69');
-  const opcoes = page.locator('#seletor-variacao option');
-  const total = await opcoes.count();
-  await page.locator('#seletor-variacao').selectOption(String(total - 1)); // última: 40x25x4 Cinza
+  // cor e tamanho são controles separados agora
+  await expect(page.locator('.pill-cor').first()).toBeVisible();
+  await page.locator('.pill-tam[data-tam="40x25x4 cm"]').click();
   await expect(page.locator('#preco-atual')).toHaveText('R$ 369');
   const href = await page.locator('#btn-whatsapp').getAttribute('href');
   expect(href).toContain('wa.me');
