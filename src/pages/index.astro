@@ -142,6 +142,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
   .grade-cats { display: grid; gap: 1rem; grid-template-columns: repeat(4, 1fr); margin-bottom: 3.5rem; }
   .cat { display: grid; gap: 0.5rem; text-decoration: none; text-align: center; background: var(--marfim); padding: 1rem; border: 1px solid color-mix(in srgb, var(--dourado) 20%, transparent); transition: border-color 0.2s ease; }
   .cat:hover { border-color: var(--dourado); }
+  .cat:active { transform: translateY(1px); }
   .cat :global(img) { aspect-ratio: 1; object-fit: contain; }
   .cat span { font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; }
 
