@@ -23,7 +23,7 @@ const varias = imagens.length > 1;
 <dialog id="lightbox" aria-label="Galeria da peça">
   <button id="fechar-lightbox" class="lb-btn lb-fechar" aria-label="Fechar">×</button>
   {varias && <button id="ant-lightbox" class="lb-btn lb-nav lb-ant" aria-label="Imagem anterior">‹</button>}
-  <img id="lightbox-img" src="" alt="" />
+  <img id="lightbox-img" src={cheias[0].src} alt={imagens[0].alt} />
   {varias && <button id="prox-lightbox" class="lb-btn lb-nav lb-prox" aria-label="Próxima imagem">›</button>}
 </dialog>
 <script>
