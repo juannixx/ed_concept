@@ -149,6 +149,7 @@ function corDaAmostra(nome: string): string | null {
     font: inherit; font-size: 0.85rem; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
   }
   .pill:hover { border-color: var(--dourado); }
+  .pill:active { transform: translateY(1px); }
   .pill[aria-pressed='true'] { background: var(--grafite); color: var(--marfim); border-color: var(--grafite); }
   .pill:disabled { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
   .amostra { width: 0.95rem; height: 0.95rem; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.15); flex: none; }

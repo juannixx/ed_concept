@@ -12,6 +12,7 @@
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; }
 body { background: var(--creme); color: var(--marrom); font-family: var(--fonte-corpo); font-size: 1.0625rem; line-height: 1.6; }
+p { text-wrap: pretty; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 600; line-height: 1.15; color: var(--grafite); text-wrap: balance; }
@@ -30,6 +31,7 @@ h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 600; line-height: 1.
 .subtitulo-secao { text-align: center; color: var(--dourado-escuro); font-family: var(--fonte-titulo); font-style: italic; font-size: 1.15rem; margin-bottom: 2rem; }
 .btn { display: inline-block; padding: 0.8rem 2rem; border: 1px solid var(--grafite); color: var(--grafite); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.85rem; transition: all 0.2s ease; }
 .btn:hover { background: var(--grafite); color: var(--marfim); }
+.btn:active { transform: translateY(1px); }
 .btn-ouro { background: var(--grafite); color: var(--marfim); border-color: var(--grafite); }
 .btn-ouro:hover { background: var(--dourado-escuro); border-color: var(--dourado-escuro); }
 .script { font-family: var(--fonte-script); color: var(--dourado-escuro); font-weight: 400; }
