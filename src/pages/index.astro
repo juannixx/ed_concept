@@ -51,7 +51,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
 
   <section class="container pilares">
     {pilares.map((p) => (
-      <div class="pilar"><h2>{p.titulo}</h2><p>{p.texto}</p></div>
+      <div class="pilar"><p class="pilar-titulo">{p.titulo}</p><p>{p.texto}</p></div>
     ))}
   </section>
 
@@ -129,7 +129,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
   .pilares { display: grid; gap: 1.5rem; grid-template-columns: repeat(4, 1fr); padding-block: 3.5rem; text-align: center; }
   .pilar { padding-inline: 0.5rem; }
   .pilar + .pilar { border-left: 1px solid color-mix(in srgb, var(--dourado) 22%, transparent); }
-  .pilar h2 { font-size: 1.2rem; color: var(--dourado-escuro); margin-bottom: 0.3rem; }
+  .pilar-titulo { font-family: var(--fonte-titulo); font-size: 1.2rem; color: var(--dourado-escuro); margin-bottom: 0.3rem; }
   .pilar p { font-size: 0.92rem; }
 
   .assinatura { background: var(--marfim); border-block: 1px solid color-mix(in srgb, var(--dourado) 30%, transparent); }

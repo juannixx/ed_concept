@@ -10,6 +10,32 @@ const href = linkWhatsApp('Olá! Vim pelo site da EDLAINE Concept Decor e gostar
     ></path>
   </svg>
 </a>
+<script>
+  // Recolhe o botão enquanto o usuário rola para baixo (lendo o conteúdo) e o
+  // traz de volta ao subir ou parar perto do topo, para não cobrir as peças.
+  const btn = document.querySelector<HTMLElement>('.wpp-flutuante');
+  if (btn) {
+    let ultimo = window.scrollY;
+    let tick = false;
+    const avaliar = () => {
+      const y = window.scrollY;
+      const descendo = y > ultimo && y > 240;
+      btn.classList.toggle('oculto', descendo);
+      ultimo = y;
+      tick = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!tick) {
+          tick = true;
+          requestAnimationFrame(avaliar);
+        }
+      },
+      { passive: true },
+    );
+  }
+</script>
 <style>
   .wpp-flutuante {
     position: fixed;
@@ -24,9 +50,10 @@ const href = linkWhatsApp('Olá! Vim pelo site da EDLAINE Concept Decor e gostar
     background: #25d366;
     color: #fff;
     box-shadow: 0 6px 18px rgb(0 0 0 / 0.22);
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
   }
   .wpp-flutuante:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 10px 24px rgb(0 0 0 / 0.28); }
+  .wpp-flutuante.oculto { transform: translateY(160%); }
   @media (max-width: 640px) {
     .wpp-flutuante { width: 3rem; height: 3rem; right: 0.8rem; bottom: 0.8rem; }
     .wpp-flutuante svg { width: 22px; height: 22px; }
