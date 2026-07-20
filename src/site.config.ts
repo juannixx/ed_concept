@@ -4,8 +4,8 @@ export const SITE = {
   descricao:
     'Bandejas, espelhos e objetos decorativos que unem sofisticação, bom gosto e exclusividade para valorizar cada ambiente. Atendimento próximo no Vale do Itajaí.',
   regiao: 'Vale do Itajaí, SC',
-  whatsappNumero: '5500000000000', // PENDENTE: número comercial real antes do lançamento
-  instagramUrl: 'https://instagram.com/', // PENDENTE: perfil real
+  whatsappNumero: '5547984734647', // +55 47 98473-4647
+  instagramUrl: 'https://instagram.com/edconceptdecor',
   // Conteúdo de confiança para o momento do pedido. Provisório e genérico:
   // ajustar com as condições reais da EDLAINE antes do lançamento.
   atendimento: {
