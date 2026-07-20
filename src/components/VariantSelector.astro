@@ -86,6 +86,7 @@ function corDaAmostra(nome: string): string | null {
       <li><strong>Entrega</strong> {SITE.atendimento.entrega}</li>
       <li><strong>Cuidado</strong> {SITE.atendimento.garantia}</li>
     </ul>
+    <p class="confianca-email">Prefere e-mail? <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
   </div>
 </div>
 <script>
@@ -159,4 +160,6 @@ function corDaAmostra(nome: string): string | null {
   .confianca ul { list-style: none; display: grid; gap: 0.45rem; }
   .confianca li { font-size: 0.85rem; color: color-mix(in srgb, var(--marrom) 82%, transparent); }
   .confianca strong { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dourado-escuro); font-weight: 600; }
+  .confianca-email { font-size: 0.85rem; color: color-mix(in srgb, var(--marrom) 82%, transparent); }
+  .confianca-email a { color: var(--dourado-escuro); }
 </style>
